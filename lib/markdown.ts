@@ -1829,37 +1829,41 @@ Teams with a tight ship date or an unusual use case (custom editors, regulated i
   },
   {
     url: `${SITE_URL}/privacy`,
-    title: "Velt Privacy Policy",
-    markdown: `Velt's Privacy Policy explains how Velt collects, uses, stores, and protects personal information from users of the Velt SDK and the velt.dev marketing site.
+    title: "Velt Privacy Notice",
+    markdown: `Velt's Privacy Notice explains how Snippyly Inc. (doing business as Velt) collects, uses, shares, and protects personal information when you visit velt.dev, use the Velt console, SDK, APIs, or documentation, or engage with Velt's marketing and events.
 
 ## Topics covered
 
-- What personal information Velt collects (account data, usage telemetry, integration data passed through the SDK)
-- How that information is used (service operation, support, billing, product improvement)
-- Third-party processors (cloud hosting, analytics, payment processing, customer support)
-- User rights under GDPR and CCPA (access, deletion, correction, portability)
-- Data retention and deletion timelines
-- Contact information for privacy requests (privacy@velt.dev)
+- Data Velt processes on behalf of its customers, where the customer is the controller and Velt is the processor
+- What personal information Velt collects (account details, sign-in provider data, business contact data from other sources, log, device, and approximate location data)
+- How and on what legal bases Velt processes that information
+- Categories of third parties Velt shares information with, including analytics, advertising, and sales intelligence services
+- Cookies, Google Analytics, and opting out of targeted advertising
+- International transfers, data residency, and Standard Contractual Clauses
+- Retention (account data deleted or anonymized within one year of account closure)
+- Privacy rights in the EEA, UK, Switzerland, and US states, including California
+- Contact information for privacy requests (privacy@velt.dev) and security reports (security@velt.dev)
 
-The full text of the Privacy Policy is the canonical legal document; see ${SITE_URL}/privacy for the authoritative version.`,
+The full text of the Privacy Notice is the canonical legal document; see ${SITE_URL}/privacy for the authoritative version.`,
   },
   {
     url: `${SITE_URL}/terms`,
     title: "Velt Terms of Service",
-    markdown: `Velt's Terms of Service govern your use of the Velt SDK, dashboard, APIs, and marketing site.
+    markdown: `Velt's Terms of Service govern your use of velt.dev, the Velt console, and the Velt SDK, APIs, and related services.
 
 ## Topics covered
 
-- Acceptance of terms and account eligibility
-- Service description and acceptable use
-- Subscription, billing, and refunds
-- Customer data ownership and license to Velt to operate the service
-- Intellectual property and trademarks
-- Confidentiality
-- Warranty disclaimers and limitation of liability
-- Indemnification
-- Termination and survival
-- Governing law and dispute resolution
+- Acceptance of terms, and how a separately signed agreement (order form, MSA, DPA, or BAA) takes precedence
+- Regulated data (HIPAA requires a signed BAA) and the 18+ age requirement
+- License to use the SDK and APIs to build Velt's features into your own products
+- Credentials and API key handling
+- Fees, payment, the 14-day free trial, and cancellation
+- Prohibited activities
+- Customer Content ownership, Velt's limited license to it, and confidentiality
+- Security and incident notification
+- DMCA notice and counter-notice
+- Termination, disclaimers, limitation of liability, and indemnification
+- California governing law and AAA arbitration in San Francisco
 
 The full text of the Terms of Service is the canonical legal document; see ${SITE_URL}/terms for the authoritative version.`,
   },
