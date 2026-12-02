@@ -10,10 +10,10 @@ const DEFAULT_SESSION_REPLAY_SAMPLE_RATE = 1;
 /**
  * Amplitude Browser SDK key. Client-side by design (browser keys ship in the
  * bundle, unlike a backend secret) but read from env so prod/staging/dev can
- * differ and nothing is hardcoded. Prefixed with NEXT_PUBLIC_ so Next.js
- * inlines it into the client bundle at build time.
+ * differ and nothing is hardcoded. Not NEXT_PUBLIC_-prefixed, so next.config.ts
+ * maps it through `env` to inline it into the client bundle at build time.
  */
-const AMPLITUDE_API_KEY = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
+const AMPLITUDE_API_KEY = process.env.NEXT_AMPLITUDE_API_KEY;
 
 /**
  * Only initialize on production-like builds. `next build` / `next start`
