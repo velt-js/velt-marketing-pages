@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 import { buildBlogRedirectEntries } from "./lib/blog-redirects";
 
 const nextConfig: NextConfig = {
+  // Inline the Amplitude browser key into the client bundle at build time.
+  // It lacks the NEXT_PUBLIC_ prefix, so Next.js would not expose it otherwise.
+  env: {
+    NEXT_AMPLITUDE_API_KEY: process.env.NEXT_AMPLITUDE_API_KEY ?? "",
+  },
   async headers() {
     return [
       {
