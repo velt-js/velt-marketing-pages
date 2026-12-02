@@ -7,6 +7,7 @@ import "./LegalPageView.css";
 
 import Nav from "@/components/home-new/Nav";
 import Footer from "@/components/home-new/Footer";
+import LegalMarkdown from "./LegalMarkdown";
 
 type LegalPageViewProps = {
   /** Mono eyebrow label above the title. */
@@ -15,9 +16,9 @@ type LegalPageViewProps = {
   title: string;
   /** Short editorial line under the title. */
   subtitle?: string;
-  /** Embed URL for the third-party policy document (Termly). */
-  documentSrc: string;
-  /** Accessible title for the embedded document iframe. */
+  /** Policy document source (markdown, see LegalMarkdown for the subset). */
+  markdown: string;
+  /** Accessible name of the document section. */
   documentTitle: string;
   /** Structured-data nodes rendered inside the .vlp scope. */
   children?: ReactNode;
@@ -29,16 +30,16 @@ const DEFAULT_EYEBROW = "Legal";
 /**
  * Shared shell for the legal pages (privacy, terms) in the new editorial
  * theme. Mirrors the homepage chrome — sticky Nav, light hero with the orange
- * dot + mono eyebrow, and the shared Footer — wrapping the embedded policy
- * document in a white reading card on a cream band.
- * @param {LegalPageViewProps} props Page content and embed source.
+ * dot + mono eyebrow, and the shared Footer — rendering the policy document
+ * in a white reading card on a cream band.
+ * @param {LegalPageViewProps} props Page content and document source.
  * @returns {JSX.Element} The composed legal page.
  */
 export default function LegalPageView({
   eyebrow = DEFAULT_EYEBROW,
   title,
   subtitle,
-  documentSrc,
+  markdown,
   documentTitle,
   children,
 }: LegalPageViewProps) {
@@ -75,14 +76,9 @@ export default function LegalPageView({
                 <h2 id="legal-doc-heading" className="legal-doc-heading">
                   {documentTitle}
                 </h2>
-                <div className="legal-doc">
-                  <iframe
-                    className="legal-frame"
-                    src={documentSrc}
-                    title={documentTitle}
-                    loading="lazy"
-                  />
-                </div>
+                <article className="legal-doc legal-prose">
+                  <LegalMarkdown markdown={markdown} />
+                </article>
               </div>
             </section>
           </main>

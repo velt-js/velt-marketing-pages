@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import LegalPageView from "@/components/legal-new/LegalPageView";
 import { JsonLd } from "@/app/_seo/JsonLd";
 import {
@@ -14,24 +16,27 @@ const PRIVACY_DESCRIPTION =
 const PRIVACY_SUBTITLE =
   "How Velt collects, uses, and protects your information across our SDK and website.";
 
-// Termly-hosted policy document embedded in the reading card.
-const PRIVACY_DOCUMENT_SRC =
-  "https://app.termly.io/document/privacy-policy/09251705-1e42-4568-ac53-c21a494c19ac";
+// Policy text lives in markdown next to the legal shell; read at build time
+// (the page is statically rendered).
+const PRIVACY_MARKDOWN = readFileSync(
+  path.join(process.cwd(), "components/legal-new/content/privacy-notice.md"),
+  "utf8"
+);
 
 const PRIVACY_BREADCRUMB = buildBreadcrumbList([
   { name: "Home", url: SITE_URL },
-  { name: "Privacy Policy", url: `${SITE_URL}/privacy` },
+  { name: "Privacy Notice", url: `${SITE_URL}/privacy` },
 ]);
 
 const PRIVACY_WEBPAGE = buildWebPageSchema({
-  name: "Privacy Policy: Velt",
+  name: "Privacy Notice: Velt",
   description: PRIVACY_DESCRIPTION,
   url: `${SITE_URL}/privacy`,
   breadcrumb: PRIVACY_BREADCRUMB,
 });
 
 export const metadata = buildPageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Notice",
   description: PRIVACY_DESCRIPTION,
   path: "/privacy",
   ogImage: "/og/privacy.png",
@@ -40,10 +45,10 @@ export const metadata = buildPageMetadata({
 export default function PrivacyPage() {
   return (
     <LegalPageView
-      title="Privacy policy"
+      title="Privacy notice"
       subtitle={PRIVACY_SUBTITLE}
-      documentSrc={PRIVACY_DOCUMENT_SRC}
-      documentTitle="Privacy Policy"
+      markdown={PRIVACY_MARKDOWN}
+      documentTitle="Privacy Notice"
     >
       <JsonLd id="ld-privacy-webpage" data={PRIVACY_WEBPAGE} />
       <JsonLd id="ld-privacy-breadcrumb" data={PRIVACY_BREADCRUMB} />

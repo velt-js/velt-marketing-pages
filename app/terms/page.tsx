@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import LegalPageView from "@/components/legal-new/LegalPageView";
 import { JsonLd } from "@/app/_seo/JsonLd";
 import {
@@ -14,9 +16,12 @@ const TERMS_DESCRIPTION =
 const TERMS_SUBTITLE =
   "The terms governing your use of Velt's collaboration SDK, APIs, and website.";
 
-// Termly-hosted policy document embedded in the reading card.
-const TERMS_DOCUMENT_SRC =
-  "https://app.termly.io/document/terms-of-service/12eba4c6-ddd6-47bf-8244-d0e34fa06ffa";
+// Policy text lives in markdown next to the legal shell; read at build time
+// (the page is statically rendered).
+const TERMS_MARKDOWN = readFileSync(
+  path.join(process.cwd(), "components/legal-new/content/terms-of-service.md"),
+  "utf8"
+);
 
 const TERMS_BREADCRUMB = buildBreadcrumbList([
   { name: "Home", url: SITE_URL },
@@ -42,7 +47,7 @@ export default function TermsPage() {
     <LegalPageView
       title="Terms of service"
       subtitle={TERMS_SUBTITLE}
-      documentSrc={TERMS_DOCUMENT_SRC}
+      markdown={TERMS_MARKDOWN}
       documentTitle="Terms of Service"
     >
       <JsonLd id="ld-terms-webpage" data={TERMS_WEBPAGE} />

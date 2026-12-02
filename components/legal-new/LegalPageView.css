@@ -54,7 +54,7 @@
 
 /* Visually-hidden section heading. Keeps the document a labelled H2 so the
    page heading order stays H1 → H2 → footer H3 (no skipped levels) without
-   adding a visible heading above the embedded policy card. */
+   adding a visible heading above the policy card. */
 .vlp .legal-doc-heading {
   position: absolute;
   width: 1px;
@@ -84,12 +84,121 @@
   overflow: hidden;
 }
 
-/* Termly embeds a fixed-height document; keep the height and let width fill. */
-.vlp .legal-frame {
-  display: block;
+/* ── Prose: the rendered policy document (LegalMarkdown) ────────────────── */
+.vlp .legal-prose {
+  font-family: var(--vlp-font-body);
+  font-size: var(--vlp-text-body);
+  line-height: var(--vlp-leading-body);
+  color: var(--vlp-color-text);
+  overflow-wrap: break-word;
+}
+
+.vlp .legal-prose > :first-child {
+  margin-top: 0;
+}
+
+.vlp .legal-prose p,
+.vlp .legal-prose ul,
+.vlp .legal-prose ol {
+  margin: 0 0 var(--vlp-space-4);
+}
+
+.vlp .legal-prose .legal-updated {
+  font-family: var(--vlp-font-mono);
+  font-size: var(--vlp-text-tag);
+  letter-spacing: var(--vlp-tracking-mono);
+  text-transform: uppercase;
+  color: var(--vlp-color-text-faint);
+  margin-bottom: var(--vlp-space-8);
+}
+
+.vlp .legal-prose h2 {
+  font-size: var(--vlp-text-card);
+  line-height: var(--vlp-leading-snug);
+  letter-spacing: var(--vlp-tracking-snug);
+  color: var(--vlp-color-text);
+  margin: var(--vlp-space-12) 0 var(--vlp-space-4);
+  padding-top: var(--vlp-space-8);
+  border-top: var(--vlp-border-width) solid var(--vlp-border-default);
+  /* Clear the sticky nav when jumping from the table of contents. */
+  scroll-margin-top: var(--vlp-space-20);
+}
+
+.vlp .legal-prose h3 {
+  font-size: var(--vlp-text-body-lg);
+  line-height: var(--vlp-leading-snug);
+  color: var(--vlp-color-text);
+  margin: var(--vlp-space-8) 0 var(--vlp-space-3);
+}
+
+.vlp .legal-prose strong {
+  font-weight: var(--vlp-weight-semibold);
+}
+
+.vlp .legal-prose ul,
+.vlp .legal-prose ol {
+  padding-left: var(--vlp-space-6);
+}
+
+.vlp .legal-prose ul {
+  list-style: disc;
+}
+
+.vlp .legal-prose ol {
+  list-style: decimal;
+}
+
+.vlp .legal-prose li {
+  margin-bottom: var(--vlp-space-2);
+}
+
+.vlp .legal-prose li::marker {
+  color: var(--vlp-color-text-faint);
+}
+
+.vlp .legal-prose a {
+  color: var(--vlp-color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vlp .legal-prose a:hover {
+  color: var(--vlp-color-text);
+}
+
+.vlp .legal-prose .legal-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--vlp-space-6);
+  border: var(--vlp-card-border);
+  border-radius: var(--vlp-radius-card);
+}
+
+.vlp .legal-prose table {
   width: 100%;
-  height: 1600px;
-  border: none;
+  border-collapse: collapse;
+  font-size: var(--vlp-text-label);
+}
+
+.vlp .legal-prose th,
+.vlp .legal-prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--vlp-space-3) var(--vlp-space-4);
+  border-bottom: var(--vlp-border-width) solid var(--vlp-border-default);
+}
+
+.vlp .legal-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vlp .legal-prose th {
+  font-family: var(--vlp-font-mono);
+  font-size: var(--vlp-text-tag);
+  font-weight: var(--vlp-weight-medium);
+  letter-spacing: var(--vlp-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--vlp-color-text-faint);
+  background: var(--vlp-bg-section-alt);
 }
 
 @media (max-width: 768px) {
