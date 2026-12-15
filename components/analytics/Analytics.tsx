@@ -1,56 +1,64 @@
+"use client";
+
 // Site-wide analytics tag pile. Ported 1:1 from the legacy Framer site's
 // "End of <head>" custom-code block. Each tool keeps its original
 // snippet shape so any analytics dashboards keep working without
 // re-instrumentation.
 //
-// Tools in flight (in load order):
-//   1.  Termly  — cookie-consent resource blocker (autoBlock=off,
-//       so it loads but doesn't actively gate anything until consent UX
-//       lands)
-//   2.  Mixpanel — REMOVED. Slot kept so the numbering below still
-//       lines up with the surviving tags.
-//   3.  Amplitude — MOVED to the official npm SDK. Now initialized in
-//       instrumentation-client.ts → lib/analytics/amplitude.ts (autocapture
-//       + Session Replay). No longer loaded here.
-//   4.  Google — gtag for both Google Ads (conversion ID
-//       AW-16764728482) and GA4 (measurement ID G-6D523BSLHR).
-//       Single gtag.js load, two config() calls.
-//   5.  Reddit Pixel — a2_g76ztnxffwu2.
-//   6.  Twitter (X) Pixel — ootae.
-//   7.  Apollo — appId 65e19e14dc524f01c61d1357.
-//   8.  reb2b  — Q6J2RHMPWQ6D.
-//   9.  Common Room — site 08f69d8a-754c-4c96-a7de-bef17fb066e1.
-//   10. Intercom — app_id fxx14qnk (chat widget).
-//   11. Calendly listener — listens for `calendly.event_scheduled`
-//       postMessages and fires a `demoBooked` event on Koala
-//       (`window.ko`) with the page's query-string params.
+// CONSENT: nothing non-essential renders until the visitor allows it.
+// components/consent/ConsentManager.tsx reads the consent cookie
+// (lib/consent.ts) and passes the granted categories in as props:
 //
-// All use next/script `afterInteractive` so they fire after hydration
-// without blocking initial paint. Script execution order is preserved
-// within the same strategy bucket, which matters for the gtag pair
-// (external load → init).
+//   analytics — Google Analytics 4 (Amplitude is gated in
+//               ConsentManager, since it is an npm SDK, not a tag)
+//   marketing — Google Ads, Reddit, X, Apollo, reb2b, Common Room
+//   always    — Intercom (support chat) and the Calendly listener, which
+//               only forwards bookings to trackers that already loaded
+//
+// Google runs in Consent Mode v2: everything defaults to denied, and each
+// granted category sends its own `consent update` right before its config.
+//
+// All use next/script `afterInteractive`, so a script mounted later (after
+// the visitor accepts) is injected straight away without a reload. Script
+// execution order is preserved within the same strategy bucket, which
+// matters for the gtag group (external load → init → configs).
+//
+// Mixpanel was removed from the site entirely (pageview and event coverage
+// now rests on Amplitude and gtag).
+//
+// The Termly resource blocker that used to sit here was removed: it ran
+// with autoBlock=off, so its banner recorded choices but every tracker
+// below loaded regardless.
 
 import Script from "next/script";
 
-export function Analytics() {
+type AnalyticsProps = {
+  /** Visitor allowed analytics cookies. */
+  analytics: boolean;
+  /** Visitor allowed marketing / advertising cookies. */
+  marketing: boolean;
+};
+
+export function Analytics({ analytics, marketing }: AnalyticsProps) {
   return (
     <>
-      {/* 1. Termly — resource blocker (autoBlock off; consent gating
-          is handled out-of-band). */}
-      <Script
-        id="termly"
-        src="https://app.termly.io/resource-blocker/a111c3d7-6bd6-43c8-9893-b926f0e05f4e?autoBlock=off"
-        strategy="afterInteractive"
-      />
+      {(analytics || marketing) && (
+        <GoogleTags analytics={analytics} marketing={marketing} />
+      )}
+      {marketing && <MarketingTags />}
+      <AlwaysOnTags />
+    </>
+  );
+}
 
-      {/* 2. Mixpanel — REMOVED. The loader stub, init (session recording,
-          heatmaps, autocapture) and the cdn.velt.dev/mp proxy are gone;
-          pageview and event coverage now rests on Amplitude and gtag. */}
-
+function GoogleTags({ analytics, marketing }: AnalyticsProps) {
+  return (
+    <>
       {/* 3. Amplitude — MIGRATED. Amplitude + Session Replay now load via the
           official npm SDK (@amplitude/analytics-browser +
-          @amplitude/plugin-session-replay-browser), initialized once at
-          bootstrap in instrumentation-client.ts → lib/analytics/amplitude.ts.
+          @amplitude/plugin-session-replay-browser), initialized once, after
+          analytics consent, by components/consent/ConsentManager.tsx →
+          lib/analytics/amplitude.ts.
           The former hosted-script + inline-init approach was removed because
           the inline init raced the async SDK load and its manual Session
           Replay registration (window.sessionReplay.plugin) hit a stub that
@@ -71,11 +79,42 @@ export function Analytics() {
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){ dataLayer.push(arguments); }
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
           gtag('js', new Date());
-          gtag('config', 'G-6D523BSLHR');
-          gtag('config', 'AW-16764728482');
         `}
       </Script>
+      {analytics && (
+        <Script id="gtag-ga4" strategy="afterInteractive">
+          {`
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            gtag('config', 'G-6D523BSLHR');
+          `}
+        </Script>
+      )}
+      {marketing && (
+        <Script id="gtag-ads" strategy="afterInteractive">
+          {`
+            gtag('consent', 'update', {
+              ad_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted'
+            });
+            gtag('config', 'AW-16764728482');
+          `}
+        </Script>
+      )}
+    </>
+  );
+}
+
+function MarketingTags() {
+  return (
+    <>
 
       {/* 5. Reddit Pixel — async loader + init + PageVisit track. */}
       <Script id="reddit-pixel" strategy="afterInteractive">
@@ -129,6 +168,13 @@ export function Analytics() {
         `}
       </Script>
 
+    </>
+  );
+}
+
+function AlwaysOnTags() {
+  return (
+    <>
       {/* 10. Intercom chat widget — settings + bootstrap stub combined
           so window.intercomSettings is populated before the stub runs
           (otherwise the widget loads with empty config and the

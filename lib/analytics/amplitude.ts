@@ -54,10 +54,14 @@ function resolveSessionReplaySampleRate(): number {
   }
 }
 
+/** Guards against double init if consent is granted more than once. */
+let initialized = false;
+
 /**
  * Initializes the Amplitude Browser SDK plus the Session Replay plugin.
  *
- * Safe to call exactly once at app bootstrap (see instrumentation-client.ts).
+ * Called by components/consent/ConsentManager.tsx once the visitor allows
+ * analytics cookies; repeat calls are no-ops.
  * No-ops when the API key is missing or the current build is not
  * production-like, so local dev never emits real analytics traffic.
  *
@@ -65,9 +69,10 @@ function resolveSessionReplaySampleRate(): number {
  */
 export function initAmplitude(): void {
   try {
-    if (!IS_PROD_LIKE_ENV || !AMPLITUDE_API_KEY) {
+    if (initialized || !IS_PROD_LIKE_ENV || !AMPLITUDE_API_KEY) {
       return;
     }
+    initialized = true;
 
     const sampleRate = resolveSessionReplaySampleRate();
     if (sampleRate > 0) {
