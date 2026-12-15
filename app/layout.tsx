@@ -7,7 +7,7 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from "./_seo/schema";
-import { Analytics } from "@/components/analytics/Analytics";
+import { ConsentManager } from "@/components/consent/ConsentManager";
 
 // Fonts are vendored into app/fonts and loaded with next/font/local rather than
 // next/font/google. `next/font/google` resolves each @font-face `src` by
@@ -101,6 +101,12 @@ export default function RootLayout({
             single Velt entity. */}
         <JsonLd id="ld-organization" data={buildOrganizationSchema()} />
         <JsonLd id="ld-website" data={buildWebSiteSchema()} />
+        {/* Cookie banner + consent-gated third-party analytics (ported
+            from the legacy Framer site). Trackers only load once the
+            visitor allows their category. See
+            components/consent/ConsentManager.tsx and
+            components/analytics/Analytics.tsx for the inventory. */}
+        <ConsentManager />
       </body>
       <Script
         id="superflowToolbarScript"
@@ -108,10 +114,6 @@ export default function RootLayout({
         src="https://cdn.velt.dev/lib/superflow.js?apiKey=aU1MxKP0rca2UXwKi8bl&projectId=4748301242587831"
         strategy="afterInteractive"
       />
-      {/* Site-wide third-party analytics ported from the legacy
-          Framer site's End-of-<head> custom code block. See
-          components/analytics/Analytics.tsx for the inventory. */}
-      <Analytics />
     </html>
   );
 }

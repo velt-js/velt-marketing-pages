@@ -3,6 +3,8 @@
 // groups that flex-wrap into 4 × 2. Chart and Canvas Libraries stack
 // inside the same column. Divider + 3-column bottom row below.
 
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
+
 type LinkRef = { label: string; href: string; newTab?: boolean };
 
 type LinkGroup = {
@@ -163,6 +165,19 @@ function LinkColumn({ group }: { group: LinkGroup }) {
             </li>
           );
         })}
+        {group.links.some((link) => link.href === "/privacy") && (
+          <li
+            className="font-urbanist"
+            style={{
+              fontSize: 14,
+              lineHeight: "15.4px",
+              color: linkColor,
+              fontWeight: linkWeight,
+            }}
+          >
+            <CookieSettingsButton className="hover:text-white whitespace-nowrap" />
+          </li>
+        )}
       </ul>
     </div>
   );

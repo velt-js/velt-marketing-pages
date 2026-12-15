@@ -1,0 +1,284 @@
+/* Cookie consent banner. Rendered on every page (not only under .vlp), so
+   each design token carries its DESIGN.md value as a fallback. */
+
+.vcc {
+  --vcc-ink: var(--vlp-color-ink, #26251e);
+  --vcc-cream: var(--vlp-color-cream, #f7f7f4);
+  --vcc-muted: var(--vlp-color-text-muted, #7a7974);
+  --vcc-border: var(--vlp-border-default, #d9d5cf);
+  --vcc-accent: var(--vlp-color-accent, #f54e00);
+
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  /* Above page chrome and embeds; bottom-left keeps clear of the Intercom
+     launcher in the bottom-right corner. */
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 22px;
+  background: var(--vlp-color-white, #ffffff);
+  color: var(--vcc-ink);
+  border: 1px solid var(--vcc-border);
+  border-radius: var(--vlp-radius-card, 8px);
+  box-shadow: var(
+    --vlp-shadow-lg,
+    0 2px 4px rgba(38, 37, 30, 0.05),
+    0 24px 56px -16px rgba(38, 37, 30, 0.2)
+  );
+  font-family: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  text-align: left;
+  animation: vcc-in 180ms ease-out;
+}
+
+.vcc:focus {
+  outline: none;
+}
+
+.vcc:focus-visible {
+  outline: 2px solid var(--vcc-accent);
+  outline-offset: 2px;
+}
+
+@keyframes vcc-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcc {
+    animation: none;
+  }
+}
+
+.vcc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--vlp-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vcc-muted);
+}
+
+.vcc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vcc-accent);
+}
+
+.vcc-title {
+  margin: 0 0 8px;
+  font-family: "Urbanist", var(--vlp-font-heading, sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--vcc-ink);
+}
+
+.vcc-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vcc-muted);
+}
+
+.vcc-link {
+  color: var(--vcc-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vcc-link:hover {
+  color: var(--vcc-accent);
+}
+
+.vcc-categories {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--vcc-border);
+}
+
+.vcc-category {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vcc-border);
+}
+
+.vcc-category-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Urbanist", var(--vlp-font-heading, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vcc-ink);
+  cursor: pointer;
+}
+
+.vcc-always {
+  font-family: var(--vlp-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vcc-muted);
+}
+
+.vcc-category-desc {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vcc-muted);
+}
+
+/* Toggle switch built on a native checkbox (keyboard + screen reader ready). */
+.vcc-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 2px 0 0;
+  border-radius: 999px;
+  background: var(--vcc-border);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.vcc-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(38, 37, 30, 0.2);
+  transition: transform 150ms ease;
+}
+
+.vcc-switch:checked {
+  background: var(--vcc-ink);
+}
+
+.vcc-switch:checked::after {
+  transform: translateX(16px);
+}
+
+.vcc-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.vcc-switch:focus-visible {
+  outline: 2px solid var(--vcc-accent);
+  outline-offset: 2px;
+}
+
+.vcc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.vcc-btn {
+  font-family: "Urbanist", var(--vlp-font-heading, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 10px 18px;
+  border-radius: var(--vlp-radius-md, 4px);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.vcc-btn:focus-visible {
+  outline: 2px solid var(--vcc-accent);
+  outline-offset: 2px;
+}
+
+.vcc-btn--primary {
+  background: var(--vcc-ink);
+  color: var(--vcc-cream);
+}
+
+.vcc-btn--primary:hover {
+  background: #000000;
+}
+
+.vcc-btn--outline {
+  background: transparent;
+  color: var(--vcc-ink);
+  border-color: var(--vcc-ink);
+}
+
+.vcc-btn--outline:hover {
+  background: var(--vcc-cream);
+}
+
+.vcc-btn--text {
+  margin-left: auto;
+  padding-left: 8px;
+  padding-right: 8px;
+  background: transparent;
+  color: var(--vcc-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vcc-btn--text:hover {
+  color: var(--vcc-ink);
+}
+
+@media (max-width: 560px) {
+  .vcc {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    padding: 18px;
+  }
+
+  .vcc-btn--primary,
+  .vcc-btn--outline {
+    flex: 1 1 0;
+  }
+
+  .vcc-btn--text {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+/* "Cookie settings" trigger for footers: looks like the neighbouring links. */
+.vcc-settings-link {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

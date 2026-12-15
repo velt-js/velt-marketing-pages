@@ -1,5 +1,6 @@
 import Image from "next/image";
 import "./Footer.css";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
 type FooterLink = {
   label: string;
@@ -271,6 +272,7 @@ export default function Footer() {
                 {link.label}
               </a>
             ))}
+            <CookieSettingsButton className="hl" />
           </span>
           <span className="footer-socials">
             {SOCIAL_LINKS.map((social) => (
